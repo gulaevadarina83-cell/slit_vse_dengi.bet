@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffeef8">
+<title>С Днём Мамы, Аня 💐</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Georgia', serif;
+    background: linear-gradient(160deg, #fff5f9 0%, #ffe4ef 40%, #ffd6e8 100%);
+    background-attachment: fixed;
+    color: #4a2c3a;
+    overflow-x: hidden;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* ===== ПАДАЮЩИЕ ЛЕПЕСТКИ ===== */
+  .petals-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -40px;
+    width: 18px;
+    height: 18px;
+    background: radial-gradient(circle at 30% 30%, #ffb3d1, #ff6f91 70%, #e91e63);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.75;
+    animation: petalFall linear infinite;
+    will-change: transform;
+    box-shadow: 0 2px 6px rgba(233, 30, 99, 0.15);
+  }
+
+  .petal:nth-child(3n) {
+    border-radius: 50% 50% 0 50%;
+  }
+  .petal:nth-child(3n+1) {
+    border-radius: 0 50% 50% 50%;
+    background: radial-gradient(circle at 70% 30%, #ffd1e3, #ff8fb3 70%, #e91e63);
+  }
+  .petal:nth-child(4n) {
+    border-radius: 50% 0 50% 0;
+    background: radial-gradient(circle at 50% 50%, #ffc0d8, #ff85a8 70%, #d81b60);
+  }
+
+  @keyframes petalFall {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+      opacity: 0;
+    }
+    8% { opacity: 0.85; }
+    50% {
+      transform: translateY(50vh) translateX(40px) rotate(180deg);
+    }
+    92% { opacity: 0.85; }
+    100% {
+      transform: translateY(110vh) translateX(-30px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .petal,
+    .hero .flower,
+    .scroll-hint,
+    .final .big-heart {
+      animation: none !important;
+    }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    padding-top: max(40px, env(safe-area-inset-top));
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero .flower {
+    font-size: clamp(56px, 15vw, 90px);
+    animation: bounce 2.4s ease-in-out infinite;
+    margin-bottom: 16px;
+    display: block;
+    filter: drop-shadow(0 6px 14px rgba(233, 30, 99, 0.25));
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50%      { transform: translateY(-18px) rotate(6deg); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 9vw, 5rem);
+    font-weight: 800;
+    background: linear-gradient(120deg, #e91e63, #ff6f91, #c2185b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+    padding: 0 4px;
+  }
+
+  .hero .name-anya {
+    display: inline-block;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: clamp(1.7rem, 7vw, 3.2rem);
+    background: linear-gradient(120deg, #c2185b, #ff6f91);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    font-weight: 700;
+    position: relative;
+  }
+
+  .hero .age-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: clamp(0.9rem, 3.2vw, 1.05rem);
+    color: #c2185b;
+    font-weight: 600;
+    margin-bottom: 22px;
+    box-shadow: 0 6px 20px rgba(233, 30, 99, 0.18);
+    border: 1px solid rgba(233, 30, 99, 0.15);
+  }
+
+  .hero p {
+    font-size: clamp(1rem, 3.8vw, 1.35rem);
+    max-width: 620px;
+    color: #6b4a5a;
+    line-height: 1.65;
+    font-style: italic;
+    margin-bottom: 32px;
+    padding: 0 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 40px;
+    background: linear-gradient(135deg, #ff6f91, #e91e63);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(233, 30, 99, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+    border: none;
+    min-height: 52px;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .btn:active { transform: scale(0.96); }
+
+  @media (hover: hover) {
+    .btn:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 15px 40px rgba(233, 30, 99, 0.5);
+    }
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    font-size: 1.8rem;
+    animation: bounceDown 1.8s infinite;
+    color: #e91e63;
+  }
+
+  @keyframes bounceDown {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(10px); }
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 70px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 5.5vw, 2.8rem);
+    text-align: center;
+    margin-bottom: 44px;
+    color: #c2185b;
+    line-height: 1.25;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 70px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6f91, #e91e63);
+    border-radius: 2px;
+    margin: 14px auto 0;
+  }
+
+  /* ===== КАРТОЧКИ ===== */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 22px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(233, 30, 99, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .card, .letter { background: rgba(255, 255, 255, 0.95); }
+  }
+
+  .card .icon {
+    font-size: 44px;
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #c2185b;
+  }
+
+  .card p {
+    color: #6b4a5a;
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+
+  /* ===== ПИСЬМО ОТ ТЕБЯ ===== */
+  .letter {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 26px;
+    padding: 44px 28px;
+    box-shadow: 0 15px 50px rgba(233, 30, 99, 0.15);
+    border: 2px dashed rgba(233, 30, 99, 0.3);
+    text-align: center;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    position: relative;
+  }
+
+  .letter::before {
+    content: '💌';
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.4rem;
+    background: #fff5f9;
+    padding: 4px 12px;
+    border-radius: 50%;
+  }
+
+  .letter .greeting {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+    color: #e91e63;
+    margin-bottom: 22px;
+    font-weight: 700;
+  }
+
+  .letter p {
+    font-size: clamp(0.98rem, 3.4vw, 1.15rem);
+    line-height: 1.85;
+    color: #4a2c3a;
+    margin-bottom: 16px;
+    text-align: left;
+  }
+
+  .letter p strong {
+    color: #c2185b;
+  }
+
+  .letter .signature {
+    font-family: 'Georgia', serif;
+    font-size: clamp(1.3rem, 4.5vw, 1.6rem);
+    color: #e91e63;
+    margin-top: 28px;
+    font-style: italic;
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  .letter .signature small {
+    display: block;
+    font-size: 0.85em;
+    opacity: 0.75;
+    font-style: normal;
+    margin-top: 4px;
+  }
+
+  /* ===== ЦИТАТЫ ===== */
+  .quotes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .quote {
+    background: linear-gradient(135deg, #ff6f91, #e91e63);
+    color: #fff;
+    padding: 16px 26px;
+    border-radius: 40px 18px 40px 18px;
+    font-size: clamp(0.9rem, 3.2vw, 1.05rem);
+    font-weight: 600;
+    box-shadow: 0 8px 22px rgba(233, 30, 99, 0.28);
+    transition: transform 0.25s ease;
+  }
+
+  @media (hover: hover) {
+    .quote:hover { transform: scale(1.06) rotate(-2deg); }
+  }
+
+  /* ===== ФИНАЛ ===== */
+  .final {
+    text-align: center;
+    padding: 80px 20px 100px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .final h2 {
+    font-size: clamp(1.8rem, 7vw, 3.5rem);
+    background: linear-gradient(120deg, #e91e63, #ff6f91);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  .final p {
+    color: #6b4a5a;
+    font-size: clamp(1rem, 3.6vw, 1.15rem);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+    padding: 0 8px;
+  }
+
+  .final .big-heart {
+    font-size: clamp(64px, 20vw, 90px);
+    animation: pulse 1.8s ease-in-out infinite;
+    display: inline-block;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 8px 20px rgba(233, 30, 99, 0.35));
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.15); }
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    padding-bottom: max(30px, env(safe-area-inset-bottom));
+    color: #a1738a;
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    will-change: opacity, transform;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== МОБИЛЬНЫЕ ===== */
+  @media (max-width: 600px) {
+    section { padding: 56px 16px; }
+    .hero { padding: 30px 16px; }
+    .cards { grid-template-columns: 1fr; gap: 16px; }
+    .card { padding: 28px 20px; }
+    .letter { padding: 36px 20px; }
+    .letter p { text-align: left; }
+    .quotes { gap: 10px; }
+    .quote { padding: 14px 20px; white-space: normal; }
+    .btn { padding: 16px 32px; width: 100%; max-width: 320px; }
+  }
+
+  @media (max-width: 360px) {
+    .hero h1 { font-size: 1.95rem; }
+    .hero .name-anya { font-size: 1.55rem; }
+    .card .icon { font-size: 38px; }
+    .quote { font-size: 0.85rem; padding: 12px 16px; }
+  }
+
+  @media (max-height: 500px) and (orientation: landscape) {
+    .hero { min-height: auto; padding: 60px 20px; }
+    .scroll-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Падающие лепестки -->
+<div class="petals-bg" id="petals" aria-hidden="true"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <span class="flower">🌷</span>
+  <h1>С Днём Мамы!</h1>
+  <span class="name-anya">Аня</span>
+  <div class="age-badge">✨ 39 лет ✨</div>
+  <p>Самому дорогому человеку в мире — моей маме. Спасибо за тепло, заботу и безусловную любовь, которые ты даришь каждый день.</p>
+  <a href="#qualities" class="btn">Открыть поздравление 💌</a>
+  <div class="scroll-hint" aria-hidden="true">↓</div>
+</header>
+
+<!-- КАЧЕСТВА -->
+<section id="qualities">
+  <h2 class="section-title reveal">Почему ты лучшая, мама</h2>
+  <div class="cards">
+    <div class="card reveal">
+      <span class="icon">💖</span>
+      <h3>Безусловная любовь</h3>
+      <p>Ты любишь просто за то, что я есть. Это самое ценное чувство на свете.</p>
+    </div>
+    <div class="card reveal">
+      <span class="icon">🌟</span>
+      <h3>Мудрость</h3>
+      <p>Твои советы всегда помогают найти правильный путь, даже когда кажется, что его нет.</p>
+    </div>
+    <div class="card reveal">
+      <span class="icon">🤗</span>
+      <h3>Забота</h3>
+      <p>Ты чувствуешь, когда мне плохо, ещё до того, как я скажу хоть слово.</p>
+    </div>
+    <div class="card reveal">
+      <span class="icon">💪</span>
+      <h3>Сила</h3>
+      <p>Ты справляешься со всем и всегда находишь силы — я восхищаюсь тобой.</p>
+    </div>
+    <div class="card reveal">
+      <span class="icon">😊</span>
+      <h3>Тепло</h3>
+      <p>Рядом с тобой всегда уютно и спокойно, как в детстве.</p>
+    </div>
+    <div class="card reveal">
+      <span class="icon">🌹</span>
+      <h3>Красота</h3>
+      <p>В 39 ты прекрасна как никогда — и снаружи, и внутри.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ПИСЬМО ОТ ТЕБЯ -->
+<section>
+  <h2 class="section-title reveal">Поздравление от меня</h2>
+  <div class="letter reveal">
+    <p class="greeting">Дорогая мамочка, Аня!</p>
+
+    <p>Сегодня твой день — и я хочу сказать тебе то, что, возможно, говорю слишком редко. <strong>Спасибо тебе за всё.</strong></p>
+
+    <p>За бессонные ночи, когда я была маленькой. За тёплые руки, которые всегда успокаивали. За веру в меня даже тогда, когда я сама в себя не верила.</p>
+
+    <p>За твой смех, за твои советы, за то, что ты всегда рядом — и в радости, и в трудные минуты. Я знаю: что бы ни случилось, у меня есть ты. И это делает меня сильнее.</p>
+
+    <p>Мне очень повезло, что именно ты — моя мама. В свои <strong>39</strong> ты моложе, красивее и мудрее многих. И я тобой бесконечно восхищаюсь.</p>
+
+    <p>Пусть этот год принесёт тебе столько же тепла, сколько ты даришь мне каждый день. Будь счастлива — потому что твоё счастье это и моё счастье тоже.</p>
+
+    <p class="signature">
+      С любовью,<br>
+      твоя дочь 💕
+      <small>только от меня и ни от кого другого</small>
+    </p>
+  </div>
+</section>
+
+<!-- ЦИТАТЫ -->
+<section>
+  <h2 class="section-title reveal">Тёплые слова для тебя</h2>
+  <div class="quotes">
+    <div class="quote reveal">Мама — это первое слово 💗</div>
+    <div class="quote reveal">Ты — мой дом 🏡</div>
+    <div class="quote reveal">Самая красивая 🌸</div>
+    <div class="quote reveal">Спасибо за жизнь 🌷</div>
+    <div class="quote reveal">Люблю бесконечно ❤️</div>
+    <div class="quote reveal">Ты — мой герой 🦸‍♀️</div>
+  </div>
+</section>
+
+<!-- ФИНАЛ -->
+<div class="final">
+  <span class="big-heart">❤️</span>
+  <h2>Я тебя люблю, мама!</h2>
+  <p>Аня, ты — самое лучшее, что у меня есть. Спасибо за каждый день рядом. С днём мамы!</p>
+</div>
+
+<footer>
+  Сделано с любовью специально для тебя, мама Аня 🌷
+</footer>
+
+<script>
+  // ===== ПАДАЮЩИЕ ЛЕПЕСТКИ =====
+  (function() {
+    const container = document.getElementById('petals');
+    if (!container) return;
+
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const count = isMobile ? 18 : 35;
+
+    for (let i = 0; i < count; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+
+      const size = 10 + Math.random() * 12;
+      petal.style.width = size + 'px';
+      petal.style.height = size + 'px';
+
+      petal.style.left = Math.random() * 100 + '%';
+      petal.style.animationDuration = (8 + Math.random() * 10) + 's';
+      petal.style.animationDelay = (Math.random() * 12) + 's';
+
+      container.appendChild(petal);
+    }
+  })();
+
+  // ===== Появление при скролле =====
+  (function() {
+    const reveals = document.querySelectorAll('.reveal');
+
+    if (!('IntersectionObserver' in window)) {
+      reveals.forEach(el => el.classList.add('visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+  })();
+
+  // ===== Плавный скролл кнопки =====
+  (function() {
+    const btn = document.querySelector('.btn');
+    const target = document.querySelector('#qualities');
+    if (!btn || !target) return;
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const y = target.getBoundingClientRect().top + window.pageYOffset - 10;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  })();
+
+  // ===== Тап-эффект для карточек на мобилках =====
+  if (window.matchMedia('(hover: none)').matches) {
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('touchstart', () => {
+        card.style.transform = 'scale(0.98)';
+      }, { passive: true });
+      card.addEventListener('touchend', () => {
+        card.style.transform = '';
+      }, { passive: true });
+    });
+  }
+</script>
+
+</body>
+</html>
